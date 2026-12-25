@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ck1387.github.io/luroa-ko-drawing-animation-studio/sitemap.xml
