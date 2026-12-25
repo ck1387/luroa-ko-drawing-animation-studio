@@ -1,0 +1,15 @@
+{
+  "name": "luroa-ko-drawing-animation-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Korean drawing-to-animation storyboard planner, Agent Skill, and interactive studio for Luroa AI Remote Streamable HTTP MCP",
+  "license": "MIT",
+  "homepage": "https://luroa.ai/ko/animate-a-drawing",
+  "scripts": {
+    "test": "node ./test/smoke.mjs",
+    "discover": "node ./src/storyboard-planner.mjs --discover"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
