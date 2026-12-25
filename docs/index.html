@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <title>그림 애니메이션 만들기 — 한국어 스케치·원화 네이티브 사운드 스토리보드 스튜디오</title>
+  <meta name="description" content="손그림 스케치와 캐릭터 원화를 네이티브 사운드 다중 컷 영상으로 설계하는 인터랙티브 한국어 비트시트 플래너 및 원격 MCP 탐색기." />
+  <style>
+    :root { --bg:#0d1016; --card:#151b26; --line:#263246; --txt:#edf2f9; --muted:#9fb0c8; --accent:#59d0a0; --accent2:#70a8ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; }
+    main { max-width:960px; margin:0 auto; padding:32px 20px 64px; }
+    header { border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:28px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 12px; }
+    h2 { font-size:1.3rem; margin:28px 0 12px; color:#fff; }
+    .lead { background:#111c29; border-left:4px solid var(--accent); padding:14px 16px; border-radius:6px; color:#dbe9f8; font-size:.98rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+    label { display:block; font-size:.88rem; color:var(--muted); margin:10px 0 4px; }
+    input, select, textarea { width:100%; background:#0b0f17; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:inherit; }
+    button { background:var(--accent); color:#072017; border:0; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; margin-top:12px; }
+    button.secondary { background:#23324b; color:#e5eefc; }
+    pre { background:#090d14; border:1px solid var(--line); border-radius:8px; padding:14px; overflow:auto; font-size:.85rem; color:#bfe3ff; white-space:pre-wrap; }
+    a { color:var(--accent2); text-decoration:underline; }
+    ul { padding-left:20px; }
+    li { margin:6px 0; }
+    iframe { width:100%; height:540px; border:1px solid var(--line); border-radius:10px; background:#090d14; margin-top:12px; }
+    .tag { display:inline-block; background:#1b283b; color:var(--accent); padding:2px 9px; border-radius:999px; font-size:.78rem; margin-right:6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="tag">Korean Drawing-to-Video Kit</span>
+      <span class="tag">Remote Streamable HTTP MCP</span>
+      <span class="tag">MIT Open Source</span>
+      <h1>그림 애니메이션 만들기 — 한국어 스케치·원화 사운드 스토리보드 스튜디오</h1>
+      <p class="lead">Unlimited AI video &amp; image generator on paid plans: print-sharp pictures and videos that come back with their own sound, and no counter ticking while you work.</p>
+      <p>이 인터랙티브 워크벤치는 손그림 스케치, 웹툰 원화, 캐릭터 시트를 네이티브 오디오가 포함된 다중 컷 영상으로 구성하기 전에 샷별 프롬프트와 화면비를 설계하도록 돕습니다. 실제 영상 생성과 원클릭 사운드 애니메이션은 공식 <a href="https://luroa.ai/ko/animate-a-drawing">그림 애니메이션 만들기</a> 스튜디오에서 바로 실행할 수 있습니다.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. 한국어 다중 컷 스케치→애니메이션 비트시트 빌더</h2>
+      <div class="grid">
+        <div>
+          <label for="scene">원화 장면 설명</label>
+          <textarea id="scene" rows="3">연필 선화와 수채 채색으로 그린 여행자 캐릭터가 바람 부는 언덕에서 지도를 펼치는 장면</textarea>
+          <label for="dialogue">캐릭터 대사 (네이티브 음성)</label>
+          <input id="dialogue" value="저 너머가 바로 우리가 찾던 항구야!" />
+        </div>
+        <div>
+          <label for="sfx">효과음 및 환경음 (SFX / Ambience)</label>
+          <input id="sfx" value="종이 지도 펄럭이는 소리, 초원 바람 소리, 잔잔한 어쿠스틱 기타" />
+          <label for="ratio">화면비 (8종 지원)</label>
+          <select id="ratio">
+            <option value="16:9">16:9 (유튜브 · 가로 단편)</option>
+            <option value="9:16">9:16 (쇼츠 · 릴스 · 세로 웹툰)</option>
+            <option value="1:1">1:1 (정방형 SNS)</option>
+            <option value="4:3">4:3 (클래식 셀 애니메이션)</option>
+            <option value="3:4">3:4 (세로 일러스트)</option>
+            <option value="21:9">21:9 (시네마스코프)</option>
+            <option value="3:2">3:2 (아트북 비율)</option>
+            <option value="2:3">2:3 (포스터 비율)</option>
+          </select>
+          <label for="shots">연속 컷 수 (마지막 프레임 이어찍기)</label>
+          <select id="shots">
+            <option value="2">2컷 (12초)</option>
+            <option value="3" selected>3컷 (18초)</option>
+            <option value="4">4컷 (24초)</option>
+          </select>
+        </div>
+      </div>
+      <button id="genBtn" type="button">비트시트 프롬프트 생성</button>
+      <pre id="planOut"></pre>
+      <p>생성된 샷 플랜을 그대로 복사해 <a href="https://luroa.ai/ko/animate-a-drawing">그림 애니메이션 만들기</a> 페이지에 스케치와 함께 입력하면 GPT Image 2.6/2.5 + MiniMax H3 네이티브 오디오로 단일 MP4를 즉시 렌더링할 수 있습니다.</p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>2. 라이브 원격 MCP (`tools/list`) 탐색기</h2>
+        <p>인증 없이 <code>POST https://luroa.ai/api/mcp</code>를 직접 호출해 6개 라이브 에이전트 도구를 확인합니다.</p>
+        <button id="mcpBtn" class="secondary" type="button">라이브 MCP 도구 조회</button>
+        <pre id="mcpOut">버튼을 누르면 https://luroa.ai/api/mcp 의 실시간 tools/list 응답을 표시합니다.</pre>
+      </div>
+      <div class="card">
+        <h2>3. 인터랙티브 토킹 픽처 임베드 체험</h2>
+        <p>공식 무료 임베드 위젯(<code>https://luroa.ai/embed/make-a-picture-talk</code>)을 온디맨드로 불러옵니다.</p>
+        <button id="embedBtn" class="secondary" type="button">무료 임베드 스튜디오 열기</button>
+        <div id="embedHost"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>4. 공식 한국어 및 글로벌 기술 리소스</h2>
+      <p>선화 보존 팁, 요금제 비교 및 개발자 API 문서는 <a href="https://luroa.ai/ko/animate-a-drawing">그림 애니메이션 만들기</a> 페이지와 아래 공식 URL에서 확인할 수 있습니다.</p>
+      <ul>
+        <li><a href="https://luroa.ai/ko/animate-a-drawing">https://luroa.ai/ko/animate-a-drawing</a></li>
+        <li><a href="https://luroa.ai/ko">https://luroa.ai/ko</a></li>
+        <li><a href="https://luroa.ai/ko/pricing">https://luroa.ai/ko/pricing</a></li>
+        <li><a href="https://luroa.ai/animate-a-drawing">https://luroa.ai/animate-a-drawing</a></li>
+        <li><a href="https://luroa.ai/consistent-character-ai">https://luroa.ai/consistent-character-ai</a></li>
+        <li><a href="https://luroa.ai/stickman-animation-maker">https://luroa.ai/stickman-animation-maker</a></li>
+        <li><a href="https://luroa.ai/vs/pollo">https://luroa.ai/vs/pollo</a></li>
+        <li><a href="https://luroa.ai/">https://luroa.ai/</a></li>
+        <li><a href="https://luroa.ai/pricing">https://luroa.ai/pricing</a></li>
+        <li><a href="https://luroa.ai/pricing.md">https://luroa.ai/pricing.md</a></li>
+        <li><a href="https://luroa.ai/mcp">https://luroa.ai/mcp</a></li>
+        <li><a href="https://luroa.ai/api/mcp">https://luroa.ai/api/mcp</a></li>
+        <li><a href="https://luroa.ai/openapi.json">https://luroa.ai/openapi.json</a></li>
+        <li><a href="https://luroa.ai/llms.txt">https://luroa.ai/llms.txt</a></li>
+      </ul>
+      <h2>오픈소스 SDK·패키지 및 생태계 레지스트리</h2>
+      <ul>
+        <li><a href="https://github.com/ck1387/luroa-studio-api-mcp">https://github.com/ck1387/luroa-studio-api-mcp</a></li>
+        <li><a href="https://mooncakes.io/docs/luroaai/studio_mcp">https://mooncakes.io/docs/luroaai/studio_mcp</a></li>
+        <li><a href="https://central.ballerina.io/luroaai/studio_mcp/0.1.0">https://central.ballerina.io/luroaai/studio_mcp/0.1.0</a></li>
+        <li><a href="https://luroaai.space.fast/">https://luroaai.space.fast/</a></li>
+        <li><a href="https://luroa-tr-studio.stormkit.dev/">https://luroa-tr-studio.stormkit.dev/</a></li>
+        <li><a href="https://telawiki.com/luroa/luroa-studio/8828/luroa-ai-fiyatlari-sinirsiz-planlar-native-sesli-video-ve-uzak-mcp-rehberi">https://telawiki.com/luroa/luroa-studio/8828/luroa-ai-fiyatlari-sinirsiz-planlar-native-sesli-video-ve-uzak-mcp-rehberi</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    function renderPlan() {
+      const scene = document.getElementById("scene").value.trim();
+      const dialogue = document.getElementById("dialogue").value.trim();
+      const sfx = document.getElementById("sfx").value.trim();
+      const ratio = document.getElementById("ratio").value;
+      const shots = Number(document.getElementById("shots").value);
+      const out = [];
+      for (let i = 1; i <= shots; i++) {
+        out.push({
+          shot: i,
+          aspect_ratio: ratio,
+          duration_seconds: 6,
+          frame_anchor: i === 1 ? "업로드한 원화 스케치 (Frame 1)" : `샷 #${i - 1} 마지막 프레임 이어찍기`,
+          prompt: `손그림 선화·질감 유지. ${scene}. ${i === 1 ? `대사: "${dialogue}"` : "자연스러운 시선 이동과 카메라 패닝."} 네이티브 오디오: ${sfx}.`
+        });
+      }
+      document.getElementById("planOut").textContent = JSON.stringify({ engine: "MiniMax H3 + GPT Image 2.6", native_audio: true, shots: out }, null, 2);
+    }
+    document.getElementById("genBtn").addEventListener("click", renderPlan);
+    renderPlan();
+
+    document.getElementById("mcpBtn").addEventListener("click", async () => {
+      const el = document.getElementById("mcpOut");
+      el.textContent = "POST https://luroa.ai/api/mcp 조회 중...";
+      try {
+        const res = await fetch("https://luroa.ai/api/mcp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} })
+        });
+        const txt = await res.text();
+        el.textContent = txt.slice(0, 1800);
+      } catch (e) {
+        el.textContent = "브라우저 CORS 제한 시 터미널 curl로 조회하세요:\ncurl -X POST https://luroa.ai/api/mcp -H 'Content-Type: application/json' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}'";
+      }
+    });
+
+    document.getElementById("embedBtn").addEventListener("click", () => {
+      const host = document.getElementById("embedHost");
+      if (!host.querySelector("iframe")) {
+        const f = document.createElement("iframe");
+        f.src = "https://luroa.ai/embed/make-a-picture-talk";
+        f.title = "Luroa Interactive Embed";
+        f.loading = "lazy";
+        host.appendChild(f);
+      }
+    });
+  </script>
+</body>
+</html>
